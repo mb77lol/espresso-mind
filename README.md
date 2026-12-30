@@ -103,6 +103,18 @@ All tools live in the `espresso` namespace. **Write tools are main-session only*
 - **Archive, never delete** — `forget` and "dream" archive; migrations leave old tables untouched; restoring is one call.
 
 <details>
+<summary><b>🕵️ What exactly does redaction blank out?</b></summary>
+
+`redact()` works on shapes, not vendor lists — and runs on everything stored (memories, tags, episodes, reflex inputs/errors, imports, skill bodies):
+
+- `<private>…</private>` / `<secret>…</secret>` blocks → `[private]` (your manual override — always respected)
+- PEM private-key blocks · credentials inside URLs · `bearer`/`basic` headers · JWT-shaped tokens (`eyJ…`)
+- `NAME=value` / `"name": "value"` where NAME contains a secret word (password, token, api_key, credentials…) — sparing placeholders like `string`, `null`, `${ENV_VAR}`
+- Password phrases in many languages — English, Spanish, French, German, Portuguese, Italian, Dutch, Polish, Turkish, Russian, Arabic (incl. Egyptian), Hebrew, Hindi, Chinese, Japanese, Korean, Thai — followed by a digit/symbol-bearing value
+- Long high-entropy tokens (20+ chars mixing letters and digits) — sparing commit hashes and UUIDs
+</details>
+
+<details>
 <summary><b>🔧 Under the hood</b></summary>
 
 - **Forgetting curve:** `retention = 0.7 + 0.3 · e^(−days_since_last_used / (45 · strength))`. Pinned = 1. Fading only affects rank — nothing is deleted.
@@ -118,6 +130,14 @@ load with a clear error. FTS5 is optional (falls back to full-scan + fuzzy). Mul
 claim table ensures only one instance handles a given event.
 
 These are tradeoffs, not verdicts — every tool fits a different shape of problem. ☕
+
+## ❓ Troubleshooting
+
+<details>
+<summary><b>"My AI still forgets things — is it broken?"</b></summary>
+
+Usually not. Memories attach to the latest user message and refresh per turn; after compaction, still-present notes are re-attached automatically. If a note was archived (`espresso_forget`, or dream-faded after 90 unused days) it leaves the ranking — `espresso_recall` + `supersedes` brings the right one back. Check the card with `/pet`.
+</details>
 
 ## 📄 License
 
