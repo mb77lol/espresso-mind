@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espresso Mind — local long-term memory for OpenCode V2</title>
+<meta name="description" content="Espresso Mind: a single-file, zero-dependency local memory plugin for OpenCode V2. SQLite + FTS5, English/Arabic support, prompt-cache friendly, MIT licensed.">
+<meta property="og:title" content="Espresso Mind">
+<meta property="og:description" content="Local long-term memory with a living companion for OpenCode V2 — SQLite + FTS5, zero dependencies.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mb77lol.github.io/espresso-mind/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<style>
+:root{--bg:#fbf9f4;--fg:#2e2419;--mut:#7a6a52;--card:#fffdf7;--line:#e5dcc9;--accent:#6f4e37}
+@media (prefers-color-scheme:dark){:root{--bg:#171310;--fg:#ece4d4;--mut:#a2937c;--card:#211b15;--line:#3a3128;--accent:#c8a27a}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);max-width:780px;margin:0 auto;padding:2.5rem 1.25rem 3rem;line-height:1.65}
+h1{font-size:1.9rem;margin:0 0 .2rem}
+h2{font-size:1.15rem;margin:1.8rem 0 .6rem}
+.tagline{color:var(--mut);font-size:1.05rem;margin:0 0 1.2rem}
+.badges{margin:0 0 1.4rem}
+.badges img{height:20px;vertical-align:middle}
+img.comic{width:100%;height:auto;border-radius:10px;margin:.5rem 0 1rem}
+ul{padding-left:1.2rem;margin:.4rem 0}
+li{margin:.35rem 0}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem;overflow-x:auto;font-size:.85rem}
+code{font-family:"Cascadia Code",Consolas,monospace}
+a{color:var(--accent)}
+footer{margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.85rem}
+</style>
+</head>
+<body>
+<h1>☕ Espresso Mind</h1>
+<p class="tagline">Local long-term memory with a living companion for OpenCode V2.</p>
+<p class="badges">
+<a href="https://github.com/mb77lol/espresso-mind/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/version-1.0.0-blue?style=flat-square" alt="Version 1.0.0"></a>
+<img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License">
+<img src="https://img.shields.io/badge/runtime%20deps-zero-brightgreen?style=flat-square" alt="Zero runtime dependencies">
+</p>
+
+<img class="comic" src="assets/why-espresso-mind.svg" alt="Four-panel comic: you give the AI a rule, it forgets instantly, you stare blankly into your espresso, and Espresso Mind wakes up and hands the AI the exact memory note.">
+
+<h2>What it does</h2>
+<ul>
+<li>🔒 <strong>Local-only</strong> — one SQLite file on your disk; memories never leave your machine, even with cloud LLMs</li>
+<li>🪶 <strong>Zero runtime dependencies</strong> — a single TypeScript file using only the runtime's own SQLite</li>
+<li>⚡ <strong>Prompt-cache friendly</strong> — static system instructions and byte-identical memory replay</li>
+<li>🌍 <strong>English + Arabic</strong> (incl. Egyptian) — normalization, stemming, negation-aware dedup</li>
+<li>🛡️ <strong>Guardrails</strong> — structural secret redaction, capped model writes, permission-gated imports</li>
+<li>🐣 <strong>A tiny companion</strong> — moods, XP and stages; configurable off</li>
+</ul>
+
+<h2>Install</h2>
+<pre><code>mkdir -p ~/.config/opencode/plugins/espresso-mind
+cp src/index.ts ~/.config/opencode/plugins/espresso-mind/index.ts</code></pre>
+<p>OpenCode auto-discovers it — no npm packages, no config entry required.</p>
+
+<p>Full docs, configuration reference and security notes: <a href="https://github.com/mb77lol/espresso-mind#readme">README</a> · <a href="https://github.com/mb77lol/espresso-mind/releases/tag/v1.0.0">Release v1.0.0</a></p>
+
+<footer>
+Made by <a href="https://github.com/mb77lol">Blue</a> · MIT License · This page has no analytics and sets no cookies.
+</footer>
+</body>
+</html>

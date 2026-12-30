@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mb77lol.github.io/espresso-mind/sitemap.xml
