@@ -1,0 +1,15 @@
+{
+  // Editor convenience only — the build (esbuild) transpiles without type-checking.
+  // Add "@types/node" as a devDependency if you want full editor type-checking of node: imports.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "strict": false,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": []
+  },
+  "include": ["src"]
+}

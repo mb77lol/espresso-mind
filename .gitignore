@@ -1,0 +1,35 @@
+# ── dependencies ──────────────────────────────────────────────
+node_modules/
+
+# ── build output ──────────────────────────────────────────────
+# The source TypeScript (src/index.ts) is the shipped artifact for
+# OpenCode V2 (Bun runs it directly). Node 22.13+ hosts compile
+# locally with:  npm install && npm run build
+dist/
+
+# ── runtime data — NEVER commit ───────────────────────────────
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+
+# ── env & secrets ─────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── OS junk ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ── editor ────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*~

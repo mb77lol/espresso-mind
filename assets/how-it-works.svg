@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 620" width="880" height="620" role="img" aria-label="Architecture diagram: the user message feeds a static system prompt and a memory attachment; both connect to a local SQLite database using WAL, FTS5 BM25, fuzzy trigram matching and optional loopback-only vectors; tool guardrails govern writes with importance caps, supersedes and reflexes, and loop back to shape the next recall.">
+  <title>How Espresso Mind works</title>
+  <desc>Data flow from user message through prompt assembly and local SQLite retrieval to guarded memory writes.</desc>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6a5a44"/>
+    </marker>
+  </defs>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+
+    <!-- ═══════ STAGE A: USER MESSAGE ═══════ -->
+    <path d="M330,79 L322,96 L352,79 Z" fill="#e8f0e9" stroke="#4a7a5a" stroke-width="2"/>
+    <rect x="290" y="24" width="300" height="56" rx="14" fill="#e8f0e9" stroke="#4a7a5a" stroke-width="2"/>
+    <rect x="310" y="42" width="20" height="14" rx="3" fill="#fffdf7" stroke="#4a7a5a" stroke-width="1.6"/>
+    <path d="M314,56 L312,61 L319,56 Z" fill="#fffdf7" stroke="#4a7a5a" stroke-width="1.4"/>
+    <text x="344" y="50" font-size="14" font-weight="700" fill="#2e2419">USER MESSAGE</text>
+    <text x="344" y="68" font-size="11" fill="#5a4a38">the latest message = the retrieval query</text>
+
+    <!-- bus A → B -->
+    <g stroke="#6a5a44" stroke-width="2" fill="none">
+      <line x1="440" y1="80" x2="440" y2="108"/>
+      <line x1="250" y1="108" x2="630" y2="108"/>
+    </g>
+    <line x1="250" y1="108" x2="250" y2="124" stroke="#6a5a44" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="630" y1="108" x2="630" y2="124" stroke="#6a5a44" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- ═══════ STAGE B: PROMPT + MEMORY ═══════ -->
+    <!-- B1: static system prompt -->
+    <rect x="80" y="128" width="340" height="88" rx="10" fill="#e9eef7" stroke="#4a6a9e" stroke-width="2"/>
+    <rect x="100" y="148" width="18" height="22" rx="2" fill="#fffdf7" stroke="#4a6a9e" stroke-width="1.6"/>
+    <line x1="103.5" y1="155" x2="114.5" y2="155" stroke="#4a6a9e" stroke-width="1.4"/>
+    <line x1="103.5" y1="160" x2="114.5" y2="160" stroke="#4a6a9e" stroke-width="1.4"/>
+    <line x1="103.5" y1="165" x2="110" y2="165" stroke="#4a6a9e" stroke-width="1.4"/>
+    <text x="128" y="160" font-size="13" font-weight="700" fill="#2e2419">STATIC SYSTEM PROMPT</text>
+    <text x="128" y="178" font-size="10.5" fill="#5a4a38">never changes mid-run</text>
+    <text x="128" y="194" font-size="10.5" fill="#4a6a9e">→ prompt cache stays hot</text>
+
+    <!-- B2: memory attachment -->
+    <rect x="460" y="128" width="340" height="88" rx="10" fill="#f7efe4" stroke="#a8763e" stroke-width="2"/>
+    <rect x="484" y="146" width="16" height="20" rx="2" fill="#fff8e7" stroke="#a8763e" stroke-width="1.6"/>
+    <rect x="480" y="150" width="16" height="20" rx="2" fill="#fffdf7" stroke="#a8763e" stroke-width="1.6"/>
+    <text x="508" y="160" font-size="13" font-weight="700" fill="#2e2419">&lt;memory&gt; ATTACHMENT</text>
+    <text x="508" y="178" font-size="10.5" fill="#5a4a38">rules + recall + reflexes</text>
+    <text x="508" y="194" font-size="10.5" fill="#a8763e">replayed byte-identical after reload</text>
+
+    <!-- bus B → C -->
+    <g stroke="#6a5a44" stroke-width="2" fill="none">
+      <line x1="250" y1="216" x2="250" y2="244"/>
+      <line x1="630" y1="216" x2="630" y2="244"/>
+      <line x1="250" y1="244" x2="630" y2="244"/>
+    </g>
+    <line x1="440" y1="244" x2="440" y2="270" stroke="#6a5a44" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- ═══════ STAGE C: LOCAL SQLITE ═══════ -->
+    <rect x="190" y="276" width="500" height="120" rx="12" fill="#f0e9f7" stroke="#7a4a9e" stroke-width="2.5"/>
+    <path d="M215,304 a17.5,6.5 0 0,1 35,0 v22 a17.5,6.5 0 0,1 -35,0 z" fill="#d9c8ec" stroke="#7a4a9e" stroke-width="1.8"/>
+    <ellipse cx="232.5" cy="304" rx="17.5" ry="6.5" fill="#e8dcf5" stroke="#7a4a9e" stroke-width="1.8"/>
+    <path d="M215,315 a17.5,6.5 0 0,0 35,0" stroke="#7a4a9e" stroke-width="1.2" fill="none"/>
+    <text x="265" y="310" font-size="14" font-weight="700" fill="#2e2419">LOCAL SQLITE — espresso.db</text>
+    <text x="265" y="328" font-size="10.5" fill="#5a4a38">your memories never leave this file</text>
+
+    <g font-family="Cascadia Code, Consolas, monospace" font-size="11" text-anchor="middle">
+      <rect x="210" y="344" width="76" height="26" rx="13" fill="#fffdf7" stroke="#7a4a9e" stroke-width="1.4"/>
+      <text x="248" y="361" fill="#5a3a7a">WAL</text>
+      <rect x="296" y="344" width="112" height="26" rx="13" fill="#fffdf7" stroke="#7a4a9e" stroke-width="1.4"/>
+      <text x="352" y="361" fill="#5a3a7a">FTS5 · BM25</text>
+      <rect x="418" y="344" width="132" height="26" rx="13" fill="#fffdf7" stroke="#7a4a9e" stroke-width="1.4"/>
+      <text x="484" y="361" fill="#5a3a7a">fuzzy + trigrams</text>
+      <rect x="556" y="344" width="122" height="26" rx="13" fill="#fffdf7" stroke="#7a4a9e" stroke-width="1.4"/>
+      <text x="617" y="361" fill="#5a3a7a">vectors* loopback</text>
+    </g>
+
+    <!-- arrow C → D -->
+    <line x1="440" y1="396" x2="440" y2="426" stroke="#6a5a44" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- ═══════ STAGE D: TOOL GUARDRAILS ═══════ -->
+    <rect x="190" y="432" width="500" height="108" rx="12" fill="#f7e9e9" stroke="#9e4a4a" stroke-width="2.5"/>
+    <path d="M222,452 l14,-6 l14,6 v13 q0,12 -14,18 q-14,-6 -14,-18 z" fill="#f2d7d7" stroke="#9e4a4a" stroke-width="1.8"/>
+    <path d="M229,466 l4.5,5 l8.5,-10" stroke="#9e4a4a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <text x="262" y="462" font-size="14" font-weight="700" fill="#2e2419">TOOL GUARDRAILS</text>
+
+    <g font-family="Cascadia Code, Consolas, monospace" font-size="10.5" text-anchor="middle">
+      <rect x="210" y="478" width="150" height="26" rx="13" fill="#fffdf7" stroke="#9e4a4a" stroke-width="1.4"/>
+      <text x="285" y="495" fill="#7a3a3a">remember (cap ≤ 4)</text>
+      <rect x="370" y="478" width="150" height="26" rx="13" fill="#fffdf7" stroke="#9e4a4a" stroke-width="1.4"/>
+      <text x="445" y="495" fill="#7a3a3a">supersedes → archive</text>
+      <rect x="530" y="478" width="155" height="26" rx="13" fill="#fffdf7" stroke="#9e4a4a" stroke-width="1.4"/>
+      <text x="607" y="495" fill="#7a3a3a">reflex: repeated fails</text>
+    </g>
+    <text x="440" y="524" font-size="10.5" text-anchor="middle" fill="#7a4a38">main-session only · subagents refused · imports permission-gated</text>
+
+    <!-- ═══════ RETURN LOOP: writes shape next recall ═══════ -->
+    <path d="M692,480 H806 Q826,480 826,460 V192 Q826,172 806,172 H806" stroke="#9e4a4a" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+    <text x="840" y="330" font-size="10" font-style="italic" fill="#9e4a4a" text-anchor="middle" transform="rotate(-90 840,330)">writes shape what's recalled next turn</text>
+
+    <!-- footnote -->
+    <text x="440" y="576" font-size="10.5" font-style="italic" text-anchor="middle" fill="#6a5a44">* vectors are opt-in and loopback-only — nothing leaves the machine.</text>
+  </g>
+</svg>

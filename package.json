@@ -1,0 +1,39 @@
+{
+  "name": "espresso-mind",
+  "version": "1.0.0",
+  "description": "Local long-term memory with a living companion for OpenCode V2 — single-file SQLite + FTS5 plugin, zero runtime dependencies, English/Arabic native, prompt-cache friendly.",
+  "type": "module",
+  "main": "dist/index.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mb77lol/espresso-mind.git"
+  },
+  "author": "Blue <179339510+mb77lol@users.noreply.github.com>",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "llm-memory",
+    "local-first",
+    "sqlite",
+    "fts5",
+    "ai-companion",
+    "arabic-nlp"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "files": [
+    "dist",
+    "src",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/index.js --external:bun:sqlite --external:node:sqlite"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
