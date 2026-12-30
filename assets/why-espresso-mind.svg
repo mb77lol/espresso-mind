@@ -1,161 +1,165 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 640" width="860" height="640" role="img" aria-label="Four-panel comic: Session 1 - user tells the AI never to use var and to always use pnpm, the AI agrees forever. Next session - the AI immediately writes var and runs npm install. You - the user stares blankly holding an espresso cup. With Espresso Mind - the coffee-cup companion wakes up, badge on chest, and hands the AI a note reading no var, pnpm, SQLite.">
-  <title>Why Espresso Mind?</title>
-  <desc>An original four-panel comic strip explaining amnesiac AI coding assistants and the cure: a local SQLite memory plugin with a small companion.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 620" width="880" height="620" role="img" aria-label="4-panel comic showing Espresso Mind retaining memory across sessions: Session 1 agreement, Next Session betrayal with clean slate, You still buffering with coffee, and With Espresso Mind where the coffee mug hands the retained memory card to the robot.">
+  <title>Espresso Mind — Memory Retained</title>
+  <desc>Four-panel comic illustrating why local long-term memory matters in OpenCode V2.</desc>
 
-  <!-- ═══════════ PANEL 1: SESSION 1 ═══════════ -->
-  <g>
-    <rect x="10" y="10" width="400" height="290" rx="10" fill="#fbf3e2" stroke="#3a2e22" stroke-width="2.5"/>
-    <text x="22" y="32" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8a7659">SESSION 1</text>
+  <!-- Outer dark background matching GitHub Dark -->
+  <rect x="0" y="0" width="880" height="620" rx="14" fill="#0d1117"/>
 
-    <!-- user stick figure -->
-    <g stroke="#2e2419" stroke-width="2.5" fill="none" stroke-linecap="round">
-      <circle cx="65" cy="140" r="16" fill="#fffdf7"/>
-      <line x1="65" y1="156" x2="65" y2="212"/>
-      <line x1="65" y1="172" x2="44" y2="196"/>
-      <line x1="65" y1="172" x2="102" y2="148"/>
-      <line x1="65" y1="212" x2="49" y2="248"/>
-      <line x1="65" y1="212" x2="81" y2="248"/>
-    </g>
-    <circle cx="59" cy="136" r="1.8" fill="#2e2419"/>
-    <circle cx="71" cy="136" r="1.8" fill="#2e2419"/>
-    <path d="M58,145 q7,6 14,0" stroke="#2e2419" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
 
-    <!-- user speech bubble -->
-    <path d="M132,116 L118,142 L152,116 Z" fill="#fffdf7" stroke="#3a2e22" stroke-width="2"/>
-    <rect x="108" y="52" width="232" height="64" rx="11" fill="#fffdf7" stroke="#3a2e22" stroke-width="2"/>
-    <text x="128" y="80" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2e2419">Never use var.</text>
-    <text x="128" y="102" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2e2419">Always use pnpm.</text>
+    <!-- ══════════ PANEL 1: SESSION 1 ══════════ -->
+    <rect x="16" y="16" width="416" height="286" rx="12" fill="#fcf4e3" stroke="#7a6850" stroke-width="2.5"/>
+    <text x="34" y="42" font-size="13" font-weight="700" letter-spacing="1" fill="#7a6850">SESSION 1</text>
 
-    <!-- robot -->
-    <line x1="330" y1="124" x2="330" y2="110" stroke="#8d99a6" stroke-width="2.5"/>
-    <circle cx="330" cy="107" r="5" fill="#d96c5f"/>
-    <rect x="300" y="124" width="60" height="44" rx="10" fill="#cdd5dd" stroke="#3a2e22" stroke-width="2.2"/>
-    <circle cx="317" cy="144" r="4" fill="#2e2419"/>
-    <circle cx="343" cy="144" r="4" fill="#2e2419"/>
-    <path d="M318,155 q12,7 24,0" stroke="#2e2419" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <rect x="308" y="172" width="44" height="42" rx="8" fill="#b9c2cc" stroke="#3a2e22" stroke-width="2.2"/>
-    <circle cx="330" cy="190" r="5" fill="#4a9e6f"/>
+    <!-- Speech bubble: User -->
+    <path d="M126,64 H356 Q370,64 370,78 V116 Q370,130 356,130 H176 L142,156 L152,130 H126 Q112,130 112,116 V78 Q112,64 126,64 Z" fill="#ffffff" stroke="#3b3026" stroke-width="2"/>
+    <text x="132" y="92" font-size="14" font-weight="700" fill="#2b2118">Never use var.</text>
+    <text x="132" y="114" font-size="14" font-weight="700" fill="#2b2118">Always use pnpm.</text>
 
-    <!-- robot bubble -->
-    <path d="M322,224 L330,206 L340,224 Z" fill="#fffdf7" stroke="#3a2e22" stroke-width="2"/>
-    <rect x="240" y="224" width="160" height="38" rx="10" fill="#fffdf7" stroke="#3a2e22" stroke-width="2"/>
-    <text x="250" y="248" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#2e2419">Got it! Forever!</text>
-    <path d="M376,238 c-2.5,-3.5 -7.5,-1 -5.5,3 c1.2,2.8 5.5,5.5 5.5,5.5 c0,0 4.3,-2.7 5.5,-5.5 c2,-4 -3,-6.5 -5.5,-3 z" fill="#d96c5f"/>
+    <!-- Stick figure -->
+    <circle cx="80" cy="148" r="19" fill="#ffffff" stroke="#3b3026" stroke-width="2.5"/>
+    <circle cx="74" cy="144" r="2.2" fill="#3b3026"/>
+    <circle cx="86" cy="144" r="2.2" fill="#3b3026"/>
+    <path d="M72,154 Q80,162 88,154" fill="none" stroke="#3b3026" stroke-width="2" stroke-linecap="round"/>
+    <line x1="80" y1="167" x2="80" y2="226" stroke="#3b3026" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Arms -->
+    <line x1="80" y1="184" x2="52" y2="206" stroke="#3b3026" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="80" y1="184" x2="122" y2="158" stroke="#3b3026" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Legs -->
+    <line x1="80" y1="226" x2="62" y2="262" stroke="#3b3026" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="80" y1="226" x2="98" y2="262" stroke="#3b3026" stroke-width="2.5" stroke-linecap="round"/>
 
-    <text x="22" y="288" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-style="italic" fill="#8a7659">The agreement.</text>
-  </g>
+    <!-- Robot (red antenna) -->
+    <line x1="354" y1="150" x2="354" y2="132" stroke="#5c6b7a" stroke-width="2.5"/>
+    <circle cx="354" cy="126" r="5" fill="#e06c5c"/>
+    <rect x="322" y="150" width="64" height="44" rx="10" fill="#cbd5e1" stroke="#475569" stroke-width="2.2"/>
+    <circle cx="342" cy="168" r="3.2" fill="#334155"/>
+    <circle cx="366" cy="168" r="3.2" fill="#334155"/>
+    <path d="M340,180 Q354,190 368,180" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="330" y="198" width="48" height="36" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2.2"/>
+    <circle cx="354" cy="216" r="4.5" fill="#4f9d69"/>
 
-  <!-- ═══════════ PANEL 2: NEXT SESSION ═══════════ -->
-  <g>
-    <rect x="430" y="10" width="400" height="290" rx="10" fill="#fbf3e2" stroke="#3a2e22" stroke-width="2.5"/>
-    <text x="442" y="32" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8a7659">NEXT SESSION</text>
+    <!-- Speech bubble: Robot -->
+    <path d="M236,248 H320 L330,236 L338,248 H392 Q404,248 404,260 V272 Q404,284 392,284 H236 Q224,284 224,272 V260 Q224,248 236,248 Z" fill="#ffffff" stroke="#3b3026" stroke-width="2"/>
+    <text x="238" y="271" font-size="13.5" font-weight="700" fill="#2b2118">Got it! Forever!</text>
+    <text x="378" y="271" font-size="13.5" fill="#e06c5c">♥</text>
 
-    <!-- screen with the betrayal -->
-    <rect x="470" y="50" width="200" height="100" rx="6" fill="#fffdf7" stroke="#3a2e22" stroke-width="2.2"/>
-    <rect x="470" y="50" width="200" height="16" rx="6" fill="#e8e0d0"/>
-    <circle cx="480" cy="58" r="2.5" fill="#b9a888"/>
-    <circle cx="490" cy="58" r="2.5" fill="#b9a888"/>
-    <circle cx="500" cy="58" r="2.5" fill="#b9a888"/>
-    <text x="484" y="92" font-family="Cascadia Code, Consolas, monospace" font-size="12.5" fill="#2e2419">var count = 0</text>
-    <path d="M483,99 c2,3 4,-3 6,0 c2,3 4,-3 6,0 c2,3 4,-3 6,0" stroke="#d96c5f" stroke-width="1.6" fill="none"/>
-    <text x="484" y="126" font-family="Cascadia Code, Consolas, monospace" font-size="12.5" fill="#2e2419">$ npm install</text>
+    <text x="34" y="286" font-size="12" font-style="italic" fill="#7a6850">The agreement.</text>
 
-    <!-- proud robot -->
-    <line x1="568" y1="166" x2="568" y2="153" stroke="#8d99a6" stroke-width="2.5"/>
-    <circle cx="568" cy="150" r="4.5" fill="#d96c5f"/>
-    <rect x="540" y="166" width="56" height="40" rx="9" fill="#cdd5dd" stroke="#3a2e22" stroke-width="2.2"/>
-    <path d="M552,184 q5,-6 10,0" stroke="#2e2419" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <path d="M574,184 q5,-6 10,0" stroke="#2e2419" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <path d="M556,196 q12,7 24,0" stroke="#2e2419" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <rect x="546" y="208" width="44" height="38" rx="7" fill="#b9c2cc" stroke="#3a2e22" stroke-width="2.2"/>
-    <circle cx="568" cy="224" r="4.5" fill="#4a9e6f"/>
-    <rect x="528" y="250" width="80" height="5" rx="2" fill="#8d99a6" stroke="#3a2e22" stroke-width="1.2"/>
+    <!-- ══════════ PANEL 2: NEXT SESSION ══════════ -->
+    <rect x="448" y="16" width="416" height="286" rx="12" fill="#fcf4e3" stroke="#7a6850" stroke-width="2.5"/>
+    <text x="466" y="42" font-size="13" font-weight="700" letter-spacing="1" fill="#7a6850">NEXT SESSION</text>
 
-    <!-- robot bubble -->
-    <path d="M620,172 L602,180 L620,188 Z" fill="#fffdf7" stroke="#3a2e22" stroke-width="1.8"/>
-    <rect x="620" y="160" width="150" height="34" rx="9" fill="#fffdf7" stroke="#3a2e22" stroke-width="1.8"/>
-    <text x="636" y="182" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#2e2419">Clean slate!</text>
-
-    <text x="442" y="288" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-style="italic" fill="#8a7659">The betrayal.</text>
-  </g>
-
-  <!-- ═══════════ PANEL 3: YOU ═══════════ -->
-  <g>
-    <rect x="10" y="320" width="400" height="290" rx="10" fill="#fbf3e2" stroke="#3a2e22" stroke-width="2.5"/>
-    <text x="22" y="342" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8a7659">YOU</text>
-
-    <!-- blank stare -->
-    <text x="215" y="412" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#8a7659">...</text>
-
-    <!-- user, deadpan, holding espresso -->
-    <g stroke="#2e2419" stroke-width="2.5" fill="none" stroke-linecap="round">
-      <circle cx="160" cy="430" r="18" fill="#fffdf7"/>
-      <line x1="160" y1="448" x2="160" y2="505"/>
-      <line x1="160" y1="465" x2="136" y2="495"/>
-      <line x1="160" y1="465" x2="192" y2="478"/>
-      <line x1="160" y1="505" x2="144" y2="542"/>
-      <line x1="160" y1="505" x2="176" y2="542"/>
-      <line x1="152" y1="438" x2="168" y2="438" stroke-width="2.2"/>
-    </g>
-    <circle cx="153" cy="426" r="2" fill="#2e2419"/>
-    <circle cx="167" cy="426" r="2" fill="#2e2419"/>
-
-    <!-- espresso cup -->
-    <path d="M186,470 L206,470 L203,488 L189,488 Z" fill="#fffdf7" stroke="#3a2e22" stroke-width="2"/>
-    <path d="M206,474 q9,3 0,11" stroke="#3a2e22" stroke-width="2" fill="none"/>
-    <ellipse cx="196" cy="471" rx="9" ry="2.5" fill="#6f4e37"/>
-    <path d="M191,462 q3,-6 0,-12 M201,462 q3,-6 0,-12" stroke="#a89878" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-
-    <text x="22" y="598" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-style="italic" fill="#8a7659">Still buffering.</text>
-  </g>
-
-  <!-- ═══════════ PANEL 4: WITH ESPRESSO MIND ═══════════ -->
-  <g>
-    <rect x="430" y="320" width="400" height="290" rx="10" fill="#fbf3e2" stroke="#3a2e22" stroke-width="2.5"/>
-    <text x="442" y="342" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8a7659">WITH ESPRESSO MIND</text>
-
-    <!-- sparkles -->
-    <path d="M0,-7 L1.8,-1.8 L7,0 L1.8,1.8 L0,7 L-1.8,1.8 L-7,0 L-1.8,-1.8 Z" fill="#e8b64c" transform="translate(487,398)"/>
-    <path d="M0,-7 L1.8,-1.8 L7,0 L1.8,1.8 L0,7 L-1.8,1.8 L-7,0 L-1.8,-1.8 Z" fill="#e8b64c" transform="translate(688,392) scale(0.8)"/>
-    <path d="M0,-7 L1.8,-1.8 L7,0 L1.8,1.8 L0,7 L-1.8,1.8 L-7,0 L-1.8,-1.8 Z" fill="#e8b64c" transform="translate(601,516) scale(0.7)"/>
-    <path d="M0,-7 L1.8,-1.8 L7,0 L1.8,1.8 L0,7 L-1.8,1.8 L-7,0 L-1.8,-1.8 Z" fill="#e8b64c" transform="translate(762,404) scale(0.9)"/>
-
-    <!-- Espresso Mind: the cup creature -->
-    <path d="M527,418 q4,-8 0,-16 M553,418 q4,-8 0,-16" stroke="#a89878" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <path d="M571,446 Q585,432 598,428" stroke="#3a2e22" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <circle cx="600" cy="427" r="3.5" fill="#6f4e37" stroke="#3a2e22" stroke-width="1.5"/>
-    <path d="M505,438 Q505,432 511,432 L569,432 Q575,432 575,438 L567,494 Q540,504 513,494 Z" fill="#6f4e37" stroke="#3a2e22" stroke-width="2.5"/>
-    <path d="M575,448 q17,5 15,20 q-2,13 -17,15" stroke="#3a2e22" stroke-width="3.5" fill="none"/>
-    <ellipse cx="540" cy="432" rx="35" ry="7.5" fill="#c8a27a" stroke="#3a2e22" stroke-width="2"/>
-    <path d="M521,458 q5.5,-7 11,0 M547,458 q5.5,-7 11,0" stroke="#fff3dd" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    <path d="M527,472 q13,10 26,0" stroke="#fff3dd" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    <!-- tiny companion badge -->
-    <circle cx="540" cy="486" r="9.5" fill="#e8b64c" stroke="#3a2e22" stroke-width="1.8"/>
-    <ellipse cx="540" cy="489" rx="4.2" ry="3" fill="#3a2e22"/>
-    <circle cx="534.5" cy="482.5" r="1.9" fill="#3a2e22"/>
-    <circle cx="540" cy="481" r="1.9" fill="#3a2e22"/>
-    <circle cx="545.5" cy="482.5" r="1.9" fill="#3a2e22"/>
-
-    <!-- the memory note -->
-    <g transform="rotate(-7 620 448)">
-      <rect x="582" y="420" width="88" height="60" rx="4" fill="#fff8e7" stroke="#a8763e" stroke-width="2"/>
-      <path d="M656,420 L670,420 L670,434 Z" fill="#efe0bd" stroke="#a8763e" stroke-width="1.5"/>
-      <text x="590" y="441" font-family="Cascadia Code, Consolas, monospace" font-size="9" fill="#6a5a44">✓ no var</text>
-      <text x="590" y="456" font-family="Cascadia Code, Consolas, monospace" font-size="9" fill="#6a5a44">✓ pnpm</text>
-      <text x="590" y="471" font-family="Cascadia Code, Consolas, monospace" font-size="9" fill="#6a5a44">SQLite ✓</text>
+    <!-- Code window (raised slightly for clean spacing above robot antenna) -->
+    <rect x="486" y="56" width="218" height="94" rx="8" fill="#ffffff" stroke="#3b3026" stroke-width="2"/>
+    <path d="M486,64 Q486,56 494,56 H696 Q704,56 704,64 V76 H486 Z" fill="#e6dfd1" stroke="#3b3026" stroke-width="1.5"/>
+    <circle cx="500" cy="66" r="2.8" fill="#9ca3af"/>
+    <circle cx="511" cy="66" r="2.8" fill="#9ca3af"/>
+    <circle cx="522" cy="66" r="2.8" fill="#9ca3af"/>
+    <g font-family="Cascadia Code, Consolas, monospace" font-size="13.5" fill="#2b2118">
+      <text x="502" y="102">var count = 0</text>
+      <!-- Red squiggle under var -->
+      <path d="M502,107 Q505,110 508,107 T514,107 T520,107 T526,107" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+      <text x="502" y="132">$ npm install</text>
     </g>
 
-    <!-- happy robot receiving the note -->
-    <line x1="729" y1="432" x2="729" y2="419" stroke="#8d99a6" stroke-width="2.5"/>
-    <circle cx="729" cy="416" r="4.5" fill="#4a9e6f"/>
-    <rect x="702" y="432" width="54" height="42" rx="9" fill="#cdd5dd" stroke="#3a2e22" stroke-width="2.2"/>
-    <circle cx="716" cy="450" r="3.5" fill="#2e2419"/>
-    <circle cx="742" cy="450" r="3.5" fill="#2e2419"/>
-    <path d="M716,461 q13,8 26,0" stroke="#2e2419" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <path d="M708,484 L676,464" stroke="#8d99a6" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="674" cy="463" r="4.5" fill="#8d99a6" stroke="#3a2e22" stroke-width="1.5"/>
-    <rect x="708" y="476" width="42" height="38" rx="7" fill="#b9c2cc" stroke="#3a2e22" stroke-width="2.2"/>
+    <!-- Robot (moved down with clear gap below code window) -->
+    <line x1="595" y1="186" x2="595" y2="169" stroke="#5c6b7a" stroke-width="2.5"/>
+    <circle cx="595" cy="164" r="5" fill="#e06c5c"/>
+    <rect x="563" y="186" width="64" height="42" rx="10" fill="#cbd5e1" stroke="#475569" stroke-width="2.2"/>
+    <!-- Happy closed eyes -->
+    <path d="M577,205 Q583,198 589,205" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M601,205 Q607,198 613,205" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M583,215 Q595,223 607,215" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="571" y="232" width="48" height="32" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2.2"/>
+    <circle cx="595" cy="248" r="4" fill="#4f9d69"/>
+    <rect x="553" y="264" width="84" height="5" rx="2.5" fill="#94a3b8" stroke="#475569" stroke-width="1.2"/>
 
-    <text x="442" y="598" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-style="italic" fill="#8a7659">Memory: retained.</text>
+    <!-- Speech bubble: Clean slate! -->
+    <path d="M654,186 H818 Q830,186 830,198 V214 Q830,226 818,226 H654 Q644,226 644,218 L631,206 L644,196 Q644,186 654,186 Z" fill="#ffffff" stroke="#3b3026" stroke-width="2"/>
+    <text x="664" y="211" font-size="14" font-weight="600" fill="#2b2118">Clean slate!</text>
+
+    <text x="466" y="286" font-size="12" font-style="italic" fill="#7a6850">The betrayal.</text>
+
+    <!-- ══════════ PANEL 3: YOU ══════════ -->
+    <rect x="16" y="318" width="416" height="286" rx="12" fill="#fcf4e3" stroke="#7a6850" stroke-width="2.5"/>
+    <text x="34" y="344" font-size="13" font-weight="700" letter-spacing="1" fill="#7a6850">YOU</text>
+
+    <!-- Stick figure with coffee -->
+    <circle cx="190" cy="414" r="21" fill="#ffffff" stroke="#3b3026" stroke-width="2.5"/>
+    <circle cx="183" cy="409" r="2.3" fill="#3b3026"/>
+    <circle cx="197" cy="409" r="2.3" fill="#3b3026"/>
+    <line x1="181" y1="423" x2="199" y2="423" stroke="#3b3026" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="190" y1="435" x2="190" y2="498" stroke="#3b3026" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="190" y1="454" x2="160" y2="480" stroke="#3b3026" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="190" y1="454" x2="220" y2="472" stroke="#3b3026" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="190" y1="498" x2="170" y2="538" stroke="#3b3026" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="190" y1="498" x2="210" y2="538" stroke="#3b3026" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Small mug -->
+    <path d="M216,464 H236 L233,484 H219 Z" fill="#ffffff" stroke="#3b3026" stroke-width="2"/>
+    <path d="M235,468 Q243,472 234,478" fill="none" stroke="#3b3026" stroke-width="1.8"/>
+    <path d="M222,458 Q225,451 222,445" fill="none" stroke="#a69076" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M229,458 Q232,451 229,445" fill="none" stroke="#a69076" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Ellipsis -->
+    <text x="234" y="408" font-size="22" font-weight="700" fill="#5c4b3b">...</text>
+
+    <text x="34" y="588" font-size="12" font-style="italic" fill="#7a6850">Still buffering.</text>
+
+    <!-- ══════════ PANEL 4: WITH ESPRESSO MIND ══════════ -->
+    <rect x="448" y="318" width="416" height="286" rx="12" fill="#fcf4e3" stroke="#7a6850" stroke-width="2.5"/>
+    <text x="466" y="344" font-size="13" font-weight="700" letter-spacing="1" fill="#7a6850">WITH ESPRESSO MIND</text>
+
+    <!-- Sparkles -->
+    <g fill="#e5a93c">
+      <path d="M492,396 l2.5,6.5 l6.5,2.5 l-6.5,2.5 l-2.5,6.5 l-2.5,-6.5 l-6.5,-2.5 l6.5,-2.5 z"/>
+      <path d="M736,384 l2.5,6.5 l6.5,2.5 l-6.5,2.5 l-2.5,6.5 l-2.5,-6.5 l-6.5,-2.5 l6.5,-2.5 z"/>
+      <path d="M812,412 l2,5 l5,2 l-5,2 l-2,5 l-2,-5 l-5,-2 l5,-2 z"/>
+      <path d="M614,524 l2,5 l5,2 l-5,2 l-2,5 l-2,-5 l-5,-2 l5,-2 z"/>
+    </g>
+
+    <!-- Happy Espresso Mug (moved slightly left so handle is fully visible) -->
+    <path d="M518,412 Q522,396 518,386" fill="none" stroke="#a69076" stroke-width="2" stroke-linecap="round"/>
+    <path d="M548,412 Q552,396 548,386" fill="none" stroke="#a69076" stroke-width="2" stroke-linecap="round"/>
+    <!-- Mug handle -->
+    <path d="M569,438 Q594,444 590,468 Q588,482 565,484" fill="none" stroke="#4a3123" stroke-width="6.5" stroke-linecap="round"/>
+    <!-- Mug body -->
+    <path d="M494,424 Q533,432 572,424 L566,488 Q562,506 533,506 Q504,506 500,488 Z" fill="#6b442f" stroke="#4a3123" stroke-width="2.5"/>
+    <ellipse cx="533" cy="424" rx="39" ry="7" fill="#3e2518" stroke="#4a3123" stroke-width="2"/>
+    <!-- Cute happy face -->
+    <path d="M510,454 Q518,445 526,454" fill="none" stroke="#fcf4e3" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M540,454 Q548,445 556,454" fill="none" stroke="#fcf4e3" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M520,466 Q533,476 546,466" fill="none" stroke="#fcf4e3" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Cookie / paw badge -->
+    <circle cx="533" cy="489" r="9.5" fill="#e5b96b" stroke="#4a3123" stroke-width="1.6"/>
+    <circle cx="530" cy="486" r="1.4" fill="#4a3123"/>
+    <circle cx="536" cy="486" r="1.4" fill="#4a3123"/>
+    <circle cx="533" cy="492" r="2" fill="#4a3123"/>
+
+    <!-- Retained Memory Note Card (clean gap from mug handle!) -->
+    <g transform="translate(612, 424) rotate(-3)">
+      <path d="M0,0 H74 L86,12 V66 H0 Z" fill="#fffdf7" stroke="#b07d44" stroke-width="2"/>
+      <path d="M74,0 V12 H86" fill="#eed6b5" stroke="#b07d44" stroke-width="1.6"/>
+      <g font-family="Cascadia Code, Consolas, monospace" font-size="11.5" fill="#3b3026">
+        <text x="10" y="24">✓ no var</text>
+        <text x="10" y="40">✓ pnpm</text>
+        <text x="10" y="56">SQLite ✓</text>
+      </g>
+    </g>
+
+    <!-- Robot (green antenna, reaching neatly to the note edge) -->
+    <line x1="726" y1="472" x2="704" y2="462" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="702" cy="461" r="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+
+    <line x1="762" y1="426" x2="762" y2="408" stroke="#5c6b7a" stroke-width="2.5"/>
+    <circle cx="762" cy="402" r="5" fill="#4f9d69"/>
+    <rect x="730" y="426" width="64" height="44" rx="10" fill="#cbd5e1" stroke="#475569" stroke-width="2.2"/>
+    <circle cx="750" cy="444" r="3.2" fill="#334155"/>
+    <circle cx="774" cy="444" r="3.2" fill="#334155"/>
+    <path d="M748,456 Q762,466 776,456" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="738" y="474" width="48" height="36" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="2.2"/>
+
+    <text x="466" y="588" font-size="12" font-style="italic" fill="#7a6850">Memory: retained.</text>
   </g>
 </svg>
