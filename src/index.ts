@@ -1,5 +1,6 @@
 /**
  * Espresso Mind: local long-term memory with a companion, for OpenCode V2.
+ * Copyright (c) 2026 Blue (github.com/mb77lol) - SPDX-License-Identifier: MIT
  * Storage is a SQLite file on this machine. Runs on Bun (bun:sqlite) or Node 22.13+ (node:sqlite).
  * Install and options: see README.md.
  */
