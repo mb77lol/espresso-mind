@@ -4,7 +4,7 @@
 
 **Local long-term memory for your AI — with a tiny companion that lives in the database.**
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.0.1-blue?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/runtime%20deps-zero-brightgreen?style=flat-square)
 ![Storage](https://img.shields.io/badge/storage-local%20SQLite-orange?style=flat-square)
@@ -39,19 +39,53 @@ and withdrawn notes are marked explicitly instead of silently vanishing.
 
 ## 📦 Install
 
-Copy the single source file into your plugins folder — OpenCode auto-discovers it:
+### From npm (recommended)
 
-```
-~/.config/opencode/plugins/espresso-mind/index.ts
+Add it to the `plugins` array in `~/.config/opencode/opencode.jsonc`:
+
+```jsonc
+{
+  "plugins": ["espresso-mind@latest"]
+}
 ```
 
-(Windows: `%USERPROFILE%\.config\opencode\...`). Optional configuration in `opencode.jsonc`:
+Or via the CLI: `opencode plugin add espresso-mind@latest`. Then restart/reload OpenCode. The `@latest` tag follows new releases automatically.
+
+With options:
 
 ```jsonc
 {
   "plugins": [
     {
-      "package": "./plugins/espresso-mind",
+      "package": "espresso-mind@latest",
+      "options": {
+        "voice": "subtle",
+        "name": "Espresso"
+      }
+    }
+  ]
+}
+```
+
+### Manual (single file)
+
+Copy `src/index.ts` into your plugins folder — OpenCode auto-discovers it:
+
+```
+~/.config/opencode/plugins/espresso-mind/index.ts
+```
+
+(Windows: `%USERPROFILE%\.config\opencode\...`).
+
+### Options
+
+The same options work for both install methods:
+
+```jsonc
+{
+  "plugins": [
+    {
+      "package": "espresso-mind@latest",
       "options": {
         "voice": "subtle",   // "subtle" | "lively" | "off"
         "name": "Espresso"   // companion name
@@ -60,6 +94,8 @@ Copy the single source file into your plugins folder — OpenCode auto-discovers
   ]
 }
 ```
+
+> ⚠️ **Do not run both installs at once** — the manual folder copy and the npm package are the same plugin; enabling both registers every tool twice. Remove one before enabling the other.
 
 Node 22.13+ hosts instead of Bun: `npm install && npm run build` → `dist/index.js` (ESM, still zero deps).
 

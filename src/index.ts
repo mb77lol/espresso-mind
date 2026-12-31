@@ -9,7 +9,7 @@ import { createHash } from "node:crypto"
 import { homedir } from "node:os"
 import { basename, dirname, extname, join, resolve } from "node:path"
 
-const VERSION = "1.0.0"
+const VERSION = "1.0.1"
 const DAY = 86_400_000
 const KINDS = ["fact", "preference", "rule", "procedure", "lesson", "project", "other"]
 

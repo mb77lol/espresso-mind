@@ -1,9 +1,11 @@
 {
   "name": "espresso-mind",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Local long-term memory with a living companion for OpenCode V2 — single-file SQLite + FTS5 plugin, zero runtime dependencies, English/Arabic native, prompt-cache friendly.",
   "type": "module",
-  "main": "dist/index.js",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -24,7 +26,6 @@
     "node": ">=22.13.0"
   },
   "files": [
-    "dist",
     "src",
     "assets",
     "README.md",
