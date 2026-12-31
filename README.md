@@ -77,24 +77,6 @@ Copy `src/index.ts` into your plugins folder — OpenCode auto-discovers it:
 
 (Windows: `%USERPROFILE%\.config\opencode\...`).
 
-### Options
-
-The same options work for both install methods:
-
-```jsonc
-{
-  "plugins": [
-    {
-      "package": "espresso-mind@latest",
-      "options": {
-        "voice": "subtle",   // "subtle" | "lively" | "off"
-        "name": "Espresso"   // companion name
-      }
-    }
-  ]
-}
-```
-
 > ⚠️ **Do not run both installs at once** — the manual folder copy and the npm package are the same plugin; enabling both registers every tool twice. Remove one before enabling the other.
 
 Node 22.13+ hosts instead of Bun: `npm install && npm run build` → `dist/index.js` (ESM, still zero deps).
