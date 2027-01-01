@@ -8,92 +8,142 @@
    facts, decisions, lessons) so the demos stay honest about what it looks like.
    -------------------------------------------------------------------------- */
 
+/* --------------------------------------------------------------------------
+   Sample memory notes — used by the 3D constellation AND the recall preview.
+   These are 100% fictional demo notes for a pretend app called "Aurora Notes".
+   Nothing here describes the real user, their machine, or their preferences.
+   -------------------------------------------------------------------------- */
+
 const MEMORIES = [
   {
-    title: "Rule: never force-push main",
-    body: "Always open a pull request — force-pushing main is a hard rule violation, even on personal branches.",
+    title: "Rule: never ship on Fridays",
+    body: "Production deploys wait until Monday morning. Emergency fixes need a second reviewer and a rollback plan.",
     type: "rule", scope: "global", importance: 4, daysAgo: 1, strength: 6,
-    tags: ["git", "workflow"]
+    tags: ["release", "workflow"]
   },
   {
-    title: "Prefers Egyptian Arabic replies",
-    body: "Reply in Egyptian Arabic for casual chat and English for code, commands, and technical docs.",
+    title: "Preference: conventional commits",
+    body: "Commit subjects stay under 72 characters in imperative mood — for example, fix: throttle sync retries.",
     type: "preference", scope: "global", importance: 3, daysAgo: 2, strength: 5,
-    tags: ["language", "style"]
+    tags: ["git", "style"]
   },
   {
-    title: "espresso-mind v1.0.1 is live on npm",
-    body: "Published on npm as espresso-mind@1.0.1 with raw TypeScript exports — install with opencode plugin add espresso-mind@latest.",
+    title: "Fact: Aurora Notes v2.4 is live",
+    body: "Aurora Notes 2.4 shipped with markdown tables, faster sync, and a refreshed onboarding tour.",
     type: "fact", scope: "project", importance: 3, daysAgo: 3, strength: 3,
-    tags: ["espresso-mind", "release", "npm"]
+    tags: ["aurora", "release", "changelog"]
   },
   {
-    title: "قاعدة الرد بالمصري",
-    body: "قاعدة: الرد بالمصري في الكلام العادي، وبالإنجليزي في الكود والتقارير. متنساش.",
-    type: "preference", scope: "global", importance: 3, daysAgo: 5, strength: 4,
-    tags: ["عربي", "أسلوب"]
+    title: "Preference: dark theme for demos",
+    body: "Screenshots and demo recordings use the dark theme with the Inter font at 15px.",
+    type: "preference", scope: "global", importance: 3, daysAgo: 4, strength: 5,
+    tags: ["design", "demos"]
   },
   {
-    title: "Decision: SQLite WAL + FTS5",
-    body: "Memory lives in one SQLite file in WAL mode with FTS5; if FTS5 is missing it falls back to full-scan plus fuzzy matching.",
+    title: "Decision: Postgres for billing",
+    body: "The billing service uses Postgres with read replicas; analytics queries never touch the primary.",
     type: "decision", scope: "project", importance: 4, daysAgo: 12, strength: 6,
-    tags: ["architecture", "sqlite", "fts5"]
+    tags: ["architecture", "postgres"]
   },
   {
-    title: "Fix: CSS grid overflow on mobile",
-    body: "Mobile grid tracks need minmax(0, 1fr) — otherwise long code lines blow out the layout instead of scrolling.",
+    title: "Lesson: minmax(0, 1fr) stops grid overflow",
+    body: "Mobile grid tracks need minmax(0, 1fr) — long code lines blow out the layout instead of scrolling otherwise.",
     type: "lesson", scope: "project", importance: 2, daysAgo: 30, strength: 2,
     tags: ["css", "frontend"]
   },
   {
-    title: "Redact before storing",
-    body: "Structural secret redaction runs on everything stored. Wrap anything sensitive in <private>…</private> for a guaranteed blank.",
-    type: "rule", scope: "global", importance: 4, daysAgo: 8, strength: 5,
-    tags: ["security", "redaction", "privacy"]
+    title: "Fact: session cache uses memory",
+    body: "The session cache lives in memory and expires entries after 30 minutes, keeping queries under 50 ms.",
+    type: "fact", scope: "project", importance: 3, daysAgo: 8, strength: 4,
+    tags: ["cache", "performance", "memory"]
   },
   {
-    title: "Prompt cache stays warm",
-    body: "System instructions are static and <memory> blocks replay byte-identical after reload or compaction — the prompt cache doesn't churn.",
-    type: "fact", scope: "project", importance: 3, daysAgo: 20, strength: 3,
-    tags: ["prompt-cache", "performance"]
+    title: "Rule: never commit .env files",
+    body: "Keep local secrets in .env files that are git-ignored, and rotate any key that ever lands in a commit.",
+    type: "rule", scope: "global", importance: 4, daysAgo: 9, strength: 5,
+    tags: ["security", "git", "secrets"]
   },
   {
-    title: "Dreaming runs every 6 hours",
-    body: "Activity-triggered: archives weak auto-captures untouched for 90+ days, trims episodes to 1000, and expires reflexes after 30 days.",
-    type: "fact", scope: "project", importance: 2, daysAgo: 45, strength: 2,
-    tags: ["dream", "maintenance"]
-  },
-  {
-    title: "Fuzzy matches earn 0.7 credit",
-    body: "One edit distance (two for long words) still matches with 0.7 credit; numbers must match exactly so 2026 never matches 2025.",
+    title: "Fact: webhook retries use backoff",
+    body: "Failed webhooks retry after 1, 5, 30 and 120 minutes before parking in the dead-letter queue.",
     type: "fact", scope: "project", importance: 2, daysAgo: 15, strength: 3,
-    tags: ["retrieval", "fuzzy", "typo"]
+    tags: ["webhooks", "queue"]
   },
   {
-    title: "Write tools are main-session only",
-    body: "Subagents can't write memory. Model saves cap at importance 4 and can never be pinned; imports need explicit permission.",
-    type: "rule", scope: "global", importance: 4, daysAgo: 6, strength: 5,
-    tags: ["guardrails", "security"]
+    title: "Procedure: publish release notes",
+    body: "Tag the release, add highlights to CHANGELOG.md, then run the deploy workflow from main.",
+    type: "procedure", scope: "project", importance: 3, daysAgo: 20, strength: 4,
+    tags: ["release", "docs"]
   },
   {
-    title: "Companion voice: subtle",
-    body: "The companion is purely cosmetic: moods, XP, and stages. Set voice to off to remove it entirely, or rename it with espresso_companion.",
-    type: "preference", scope: "global", importance: 1, daysAgo: 100, strength: 1,
-    tags: ["companion", "voice"]
+    title: "Fact: search ranks exact matches first",
+    body: "Exact matches outrank partial matches; one typo still counts at 0.7 credit, and numbers must match exactly.",
+    type: "fact", scope: "project", importance: 2, daysAgo: 45, strength: 2,
+    tags: ["search", "ranking"]
   },
   {
-    title: "Data lives in ~/.config/opencode/",
-    body: "Memory is stored under ~/.config/opencode/memory/espresso/ — a portable SQLite file. Overrides: OPENCODE_CONFIG_DIR and XDG_CONFIG_HOME.",
-    type: "fact", scope: "project", importance: 3, daysAgo: 60, strength: 2,
-    tags: ["storage", "paths"]
-  },
-  {
-    title: "Archive, never delete",
-    body: "espresso_forget marks a note withdrawn instead of deleting it; restore: true brings it back whenever you need it.",
+    title: "Decision: archive instead of delete",
+    body: "Deleting a note marks it archived so it can be restored later; only the retention job removes data permanently.",
     type: "decision", scope: "project", importance: 3, daysAgo: 25, strength: 4,
-    tags: ["archive", "forget"]
+    tags: ["archive", "data"]
+  },
+  {
+    title: "Fact: deploys run from main only",
+    body: "The deploy workflow refuses tags or feature branches; every release ships from a green main build.",
+    type: "fact", scope: "project", importance: 3, daysAgo: 60, strength: 2,
+    tags: ["release", "ci"]
+  },
+  {
+    title: "Fact: docs site is static HTML",
+    body: "The Aurora Notes docs site is plain HTML, CSS and JavaScript — no framework, no analytics, no cookies.",
+    type: "fact", scope: "project", importance: 2, daysAgo: 100, strength: 1,
+    tags: ["docs", "static"]
   }
 ];
+
+/* Nested micro-notes that live "inside" the six featured memory orbs.
+   They are fictional demo notes too, and only appear in the 3D constellation
+   when you zoom in close. Order: four notes per featured orb (MEMORIES[0..5]). */
+const DETAILS = [
+  /* 0 — Rule: never ship on Fridays */
+  { title: "Why Friday freezes work", body: "A bad Friday deploy burns the weekend; waiting until Monday keeps rollback cheap and well-staffed.", type: "lesson", scope: "global", importance: 3, daysAgo: 9, strength: 4, tags: ["release", "risk"] },
+  { title: "Hotfix exception", body: "Emergency fixes need a second reviewer and a written rollback plan before touching production.", type: "rule", scope: "global", importance: 3, daysAgo: 15, strength: 3, tags: ["release", "safety"] },
+  { title: "Rollback plan template", body: "Name the previous tag, the database steps, and who verifies checkout before merging the fix.", type: "procedure", scope: "project", importance: 2, daysAgo: 20, strength: 3, tags: ["release", "runbook"] },
+  { title: "Deploy freeze calendar", body: "Freezes cover Friday, weekends and public holidays; the deploy workflow lists the current dates.", type: "fact", scope: "project", importance: 2, daysAgo: 30, strength: 2, tags: ["release", "calendar"] },
+
+  /* 1 — Preference: conventional commits */
+  { title: "Imperative subject line", body: "Write fix:, feat: or docs: followed by an imperative verb — add, not added.", type: "preference", scope: "global", importance: 3, daysAgo: 3, strength: 4, tags: ["git", "style"] },
+  { title: "72-character limit", body: "Keep the subject under 72 characters; move context and rationale into the commit body.", type: "preference", scope: "global", importance: 3, daysAgo: 5, strength: 3, tags: ["git", "style"] },
+  { title: "Squash to one commit", body: "Squash work-in-progress commits into one clean change before opening a pull request.", type: "procedure", scope: "project", importance: 2, daysAgo: 7, strength: 3, tags: ["git", "review"] },
+  { title: "Link the issue in the body", body: "Reference the tracked issue at the bottom of the commit body so history stays connected.", type: "preference", scope: "global", importance: 2, daysAgo: 11, strength: 3, tags: ["git", "tracking"] },
+
+  /* 2 — Fact: Aurora Notes v2.4 is live */
+  { title: "Markdown tables ship", body: "v2.4 renders GFM tables with sticky headers and horizontal scroll on narrow screens.", type: "fact", scope: "project", importance: 3, daysAgo: 2, strength: 4, tags: ["aurora", "markdown"] },
+  { title: "Sync is twice as fast", body: "Delta sync now sends only changed blocks, cutting typical sync time from 1.2 s to 0.5 s.", type: "fact", scope: "project", importance: 3, daysAgo: 4, strength: 3, tags: ["aurora", "sync"] },
+  { title: "New onboarding tour", body: "First-run users get a three-step tour covering notebooks, search and sharing.", type: "fact", scope: "project", importance: 2, daysAgo: 6, strength: 2, tags: ["aurora", "onboarding"] },
+  { title: "Upgrade guide", body: "Run the migration script once; existing notebooks are backed up to workspace/backups first.", type: "procedure", scope: "project", importance: 3, daysAgo: 8, strength: 4, tags: ["aurora", "upgrade"] },
+
+  /* 3 — Preference: dark theme for demos */
+  { title: "Inter at 15px", body: "Body copy in screenshots uses Inter at 15px with 1.6 line height for crisp scaling.", type: "preference", scope: "global", importance: 2, daysAgo: 4, strength: 4, tags: ["design", "type"] },
+  { title: "Warm accent palette", body: "Demos use a warm amber accent on graphite backgrounds instead of plain black.", type: "preference", scope: "global", importance: 2, daysAgo: 6, strength: 3, tags: ["design", "color"] },
+  { title: "Capture at 2x", body: "Record and capture at 2x pixel density, then export 16:9 crops for the changelog.", type: "procedure", scope: "project", importance: 2, daysAgo: 10, strength: 3, tags: ["demos", "assets"] },
+  { title: "No real user data in demos", body: "Use seeded sample notebooks for every screenshot and recording — never live workspace data.", type: "rule", scope: "project", importance: 4, daysAgo: 14, strength: 5, tags: ["demos", "privacy"] },
+
+  /* 4 — Decision: Postgres for billing */
+  { title: "Read replicas for analytics", body: "Analytics and monthly reports read from replicas so heavy scans never slow checkout.", type: "fact", scope: "project", importance: 3, daysAgo: 12, strength: 3, tags: ["postgres", "scaling"] },
+  { title: "One schema per service", body: "Billing owns its schema; other services go through the API instead of reading tables.", type: "decision", scope: "project", importance: 3, daysAgo: 16, strength: 4, tags: ["architecture", "postgres"] },
+  { title: "Migrations are forward-only", body: "Every migration ships backwards-compatible and is applied before the new service version deploys.", type: "rule", scope: "project", importance: 3, daysAgo: 18, strength: 3, tags: ["database", "deploy"] },
+  { title: "Backups every six hours", body: "Automated snapshots run every six hours with point-in-time recovery kept for 14 days.", type: "procedure", scope: "project", importance: 3, daysAgo: 22, strength: 3, tags: ["backup", "postgres"] },
+
+  /* 5 — Lesson: minmax(0, 1fr) stops grid overflow */
+  { title: "Why the 0 minimum matters", body: "Grid tracks default to min-content width; a 0 minimum lets them shrink below long unbroken code lines.", type: "lesson", scope: "project", importance: 2, daysAgo: 24, strength: 3, tags: ["css", "layout"] },
+  { title: "Scroll code inside cards", body: "Wrap pre blocks in overflow-x:auto so long lines scroll inside the card instead of widening the page.", type: "procedure", scope: "project", importance: 2, daysAgo: 26, strength: 3, tags: ["css", "code"] },
+  { title: "Check scrollWidth in reviews", body: "Compare document scrollWidth with innerWidth after layout changes to catch hidden overflow early.", type: "procedure", scope: "project", importance: 2, daysAgo: 28, strength: 2, tags: ["css", "testing"] },
+  { title: "Test at 360px first", body: "Start responsive checks at 360px wide, then widen up to desktop breakpoints.", type: "procedure", scope: "project", importance: 2, daysAgo: 35, strength: 2, tags: ["responsive", "testing"] }
+];
+
+const CHILDREN_PER = 4;
+const ALL_NOTES = MEMORIES.concat(DETAILS);
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -267,12 +317,12 @@ function normalizeText(s) {
     .toLowerCase()
     .normalize("NFKC")
     .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
-    .replace(/[أإآٱ]/g, "ا")
-    .replace(/ة/g, "ه")
-    .replace(/ى/g, "ي")
-    .replace(/ؤ/g, "و")
-    .replace(/ئ/g, "ي")
-    .replace(/[٠-٩]/g, (ch) => String(ch.charCodeAt(0) - 0x660));
+    .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+    .replace(/\u0629/g, "\u0647")
+    .replace(/\u0649/g, "\u064a")
+    .replace(/\u0624/g, "\u0648")
+    .replace(/\u0626/g, "\u064a")
+    .replace(/[\u0660-\u0669]/g, (ch) => String(ch.charCodeAt(0) - 0x660));
 }
 
 const STOP_WORDS = new Set([
@@ -280,7 +330,8 @@ const STOP_WORDS = new Set([
   "with", "my", "me", "i", "it", "this", "that", "do", "does", "did", "how", "what", "when",
   "where", "why", "can", "cant", "could", "would", "should", "about", "from", "at", "by",
   "as", "has", "have", "had", "you", "your", "we", "our", "they", "them", "so", "if",
-  "في", "من", "على", "عن", "الى", "هو", "هي", "انا", "ان"
+  "\u0641\u064a", "\u0645\u0646", "\u0639\u0644\u0649", "\u0639\u0646", "\u0627\u0644\u0649",
+  "\u0647\u0648", "\u0647\u064a", "\u0627\u0646\u0627", "\u0627\u0646"
 ]);
 
 function tokenize(s) {
@@ -402,7 +453,7 @@ function initPlayground() {
     if (!scored.length) {
       const empty = document.createElement("div");
       empty.className = "results-empty";
-      empty.textContent = "Nothing matched. Try “force push”, “sqlite”, “prompt cache”, “قاعده”, or a typo like “memry” — fuzzy matching still earns 0.7 credit.";
+      empty.textContent = "Nothing matched. Try “release”, “postgres”, “cache”, or a typo like “memry” — fuzzy matching still earns 0.7 credit.";
       resultsEl.appendChild(empty);
       return;
     }
@@ -785,11 +836,84 @@ async function initStage() {
   }));
   scene.add(dust);
 
+  /* ---- Nested layer: child notes orbiting each featured orb ----
+     Only revealed when the camera zooms in past DETAIL_START. The child
+     sprites, orbit rings and link lines fade and scale with `detail`. */
+  const ZOOM_MIN = 0.5, ZOOM_MAX = 1.42, ZOOM_STEP = 0.085;
+  const DETAIL_START = 0.98, DETAIL_FULL = 0.56;
+  const ORB_AX = [1.22, 0.96, 1.34, 1.08, 1.28, 0.9];
+  const ORB_TILT = [0.3, -0.45, 0.6, 0.15, -0.2, 0.5];
+  const childNodes = [];
+  const orbitRings = [];
+  const clusters = [];
+
+  for (let p = 0; p < 6; p++) {
+    const parent = nodes[p];
+    const ax = ORB_AX[p];
+    const tilt = ORB_TILT[p];
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(1.12, 0.011, 6, 96),
+      new THREE.MeshBasicMaterial({ color: 0xe7aa70, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })
+    );
+    ring.position.copy(parent.cur);
+    ring.rotation.set(ax, 0, tilt);
+    world.add(ring);
+    orbitRings.push(ring);
+    clusters.push({
+      cosA: Math.cos(ax), sinA: Math.sin(ax),
+      cosT: Math.cos(tilt), sinT: Math.sin(tilt),
+      ring
+    });
+
+    for (let j = 0; j < CHILDREN_PER; j++) {
+      const noteIndex = MEMORIES.length + p * CHILDREN_PER + j;
+      const note = ALL_NOTES[noteIndex];
+      const baseSize = 0.3 + rng() * 0.1;
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: glow,
+        color: TYPE_COLORS[note.type] || 0xf0b27d,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      sprite.scale.setScalar(0.001);
+      world.add(sprite);
+      childNodes.push({
+        parent,
+        cluster: p,
+        memIndex: noteIndex,
+        isChild: true,
+        featured: false,
+        sprite,
+        baseSize,
+        scaleCur: 0,
+        angle: (j / CHILDREN_PER) * Math.PI * 2 + p * 0.7 + rng() * 0.2,
+        speed: 0.34 + rng() * 0.26,
+        radius: 0.8 + (j % 2) * 0.2 + rng() * 0.05,
+        phase: rng() * Math.PI * 2,
+        cur: new THREE.Vector3(),
+        sx: 0, sy: 0, visible: false,
+        pulse: 0
+      });
+    }
+  }
+
+  const childLinkPositions = new Float32Array(childNodes.length * 6);
+  const childLinkGeo = new THREE.BufferGeometry();
+  childLinkGeo.setAttribute("position", new THREE.BufferAttribute(childLinkPositions, 3));
+  const childLinks = new THREE.LineSegments(childLinkGeo, new THREE.LineBasicMaterial({
+    color: 0xf0c48e, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending
+  }));
+  childLinks.frustumCulled = false;
+  world.add(childLinks);
+  lines.frustumCulled = false;
+
   /* ---- Labels for the featured nodes ---- */
   const labelEls = $$(".node-label", stage);
   if (labelEls.length) {
     for (let i = 0; i < labelEls.length && i < nodes.length; i++) {
-      labelEls[i].textContent = MEMORIES[nodes[i].memIndex].title;
+      labelEls[i].textContent = ALL_NOTES[nodes[i].memIndex].title;
     }
   }
 
@@ -831,10 +955,10 @@ async function initStage() {
 
   function openInspector(node) {
     if (!inspector) return;
-    const m = MEMORIES[node.memIndex];
+    const m = ALL_NOTES[node.memIndex];
     activeNode = node;
     node.pulse = 1;
-    if (insEyebrow) insEyebrow.textContent = "Memory orb · " + m.type;
+    if (insEyebrow) insEyebrow.textContent = (node.parent ? "Nested memory · " : "Memory orb · ") + m.type;
     if (insTitle) insTitle.textContent = m.title;
     if (insBody) insBody.textContent = m.body;
     if (insMeta) {
@@ -845,6 +969,7 @@ async function initStage() {
         "strength " + m.strength,
         "last used " + m.daysAgo + "d ago"
       ].concat(m.tags.map((t) => "#" + t));
+      if (node.parent) pills.unshift("inside " + ALL_NOTES[node.parent.memIndex].title);
       pills.forEach((text) => {
         const pill = document.createElement("span");
         pill.className = "pill";
@@ -859,10 +984,17 @@ async function initStage() {
   function nodeAt(px, py) {
     let best = null;
     let bestD = Infinity;
+    // Nested child notes win when the pointer is right on them.
+    for (const c of childNodes) {
+      if (!c.visible) continue;
+      const d = Math.hypot(c.sx - px, c.sy - py);
+      if (d < 22 && d < bestD) { best = c; bestD = d; }
+    }
+    if (best) return best;
     for (const n of nodes) {
       if (!n.visible) continue;
       const d = Math.hypot(n.sx - px, n.sy - py);
-      const radius = n.featured ? 36 : 26;
+      const radius = n.featured ? 34 : 24;
       if (d < radius && d < bestD) { best = n; bestD = d; }
     }
     return best;
@@ -926,11 +1058,18 @@ async function initStage() {
     if (tooltip) tooltip.classList.remove("show");
   });
 
+  const setZoom = (z) => { targetZoom = clamp(z, ZOOM_MIN, ZOOM_MAX); };
+
   canvas.addEventListener("wheel", (e) => {
     e.preventDefault();
     const direction = Math.sign(e.deltaY);
-    targetZoom = clamp(targetZoom * (1 + direction * 0.08), 0.7, 1.42);
+    setZoom(targetZoom * (1 + direction * ZOOM_STEP));
   }, { passive: false });
+
+  const zoomInBtn = $("#stageZoomIn");
+  if (zoomInBtn) zoomInBtn.addEventListener("click", () => setZoom(targetZoom * 0.82));
+  const zoomOutBtn = $("#stageZoomOut");
+  if (zoomOutBtn) zoomOutBtn.addEventListener("click", () => setZoom(targetZoom / 0.82));
 
   const resetBtn = $("#stageReset");
   if (resetBtn) resetBtn.addEventListener("click", () => {
@@ -1020,7 +1159,12 @@ async function initStage() {
       dust.rotation.x = Math.sin(time * 0.05) * 0.04;
     }
 
-    /* Node bobbing + scales */
+    /* Zoom, camera distance and the nested detail factor */
+    zoom += (targetZoom - zoom) * Math.min(1, dt * 8);
+    const detail = clamp((DETAIL_START - zoom) / (DETAIL_START - DETAIL_FULL), 0, 1);
+    stage.classList.toggle("is-deep", detail > 0.25);
+
+    /* Node bobbing + scales (featured orbs grow as the nested layer opens) */
     for (let i = 0; i < N; i++) {
       const n = nodes[i];
       if (!paused) {
@@ -1035,7 +1179,7 @@ async function initStage() {
         n.cur.copy(n.base);
       }
       n.sprite.position.copy(n.cur);
-      let targetScale = n.baseSize;
+      let targetScale = n.baseSize * (n.featured ? 1 + detail * 0.32 : 1);
       if (n === activeNode) targetScale *= 1.3;
       else if (n === hovered) targetScale *= 1.22;
       if (n.pulse > 0) {
@@ -1045,6 +1189,43 @@ async function initStage() {
       n.scaleCur += (targetScale - n.scaleCur) * Math.min(1, dt * 11);
       n.sprite.scale.setScalar(n.scaleCur);
     }
+
+    /* Nested layer: orbit rings + child notes revealed by zoom */
+    for (let p = 0; p < 6; p++) {
+      const cl = clusters[p];
+      cl.ring.position.copy(nodes[p].cur);
+      cl.ring.scale.setScalar(0.78 + 0.22 * detail);
+      cl.ring.material.opacity = detail * 0.3;
+    }
+    const reveal = clamp((detail - 0.05) / 0.95, 0, 1);
+    for (let k = 0; k < childNodes.length; k++) {
+      const ch = childNodes[k];
+      const cl = clusters[ch.cluster];
+      const a = ch.angle + time * ch.speed;
+      const x0 = Math.cos(a) * ch.radius;
+      const y0 = Math.sin(a) * ch.radius;
+      const rx = x0 * cl.cosT - y0 * cl.sinT;
+      const ry = x0 * cl.sinT + y0 * cl.cosT;
+      const pr = ch.parent.cur;
+      ch.cur.set(pr.x + rx, pr.y + ry * cl.cosA, pr.z + ry * cl.sinA);
+      ch.sprite.position.copy(ch.cur);
+      let targetScale = ch.baseSize * reveal;
+      if (ch === activeNode) targetScale *= 1.35;
+      else if (ch === hovered) targetScale *= 1.25;
+      if (ch.pulse > 0) {
+        ch.pulse = Math.max(0, ch.pulse - dt * 2.2);
+        targetScale += ch.pulse * 0.25 * reveal;
+      }
+      ch.scaleCur += (targetScale - ch.scaleCur) * Math.min(1, dt * 11);
+      ch.sprite.scale.setScalar(Math.max(0.001, ch.scaleCur));
+      ch.sprite.material.opacity = clamp(detail * 1.15, 0, 1) * 0.95;
+
+      const o = k * 6;
+      childLinkPositions[o] = pr.x; childLinkPositions[o + 1] = pr.y; childLinkPositions[o + 2] = pr.z;
+      childLinkPositions[o + 3] = ch.cur.x; childLinkPositions[o + 4] = ch.cur.y; childLinkPositions[o + 5] = ch.cur.z;
+    }
+    childLinkGeo.attributes.position.needsUpdate = true;
+    childLinks.material.opacity = detail * 0.24;
 
     /* Update connection line endpoints */
     for (let k = 0; k < pairs.length; k++) {
@@ -1056,8 +1237,7 @@ async function initStage() {
     }
     lineGeo.attributes.position.needsUpdate = true;
 
-    /* Zoom + camera */
-    zoom += (targetZoom - zoom) * Math.min(1, dt * 8);
+    /* Camera */
     cameraPos.set(0, 0.35, BASE_DIST * zoom);
     camera.position.copy(cameraPos);
     camera.lookAt(0, 0, 0);
@@ -1083,6 +1263,13 @@ async function initStage() {
         el.style.opacity = onScreen ? (isActive || isHover ? "1" : "0.82") : "0";
       }
     }
+    for (const c of childNodes) {
+      v.copy(c.cur).applyMatrix4(world.matrixWorld).project(camera);
+      c.sx = (v.x * 0.5 + 0.5) * w;
+      c.sy = (-v.y * 0.5 + 0.5) * h;
+      c.visible = detail > 0.32 && v.z > -1 && v.z < 1 &&
+        c.sx > -16 && c.sx < w + 16 && c.sy > -16 && c.sy < h + 16;
+    }
 
     /* Hover tooltip */
     if (!dragging && pointer.inside && pointer.type !== "touch") {
@@ -1090,7 +1277,7 @@ async function initStage() {
       if (hovered) {
         canvas.style.cursor = "pointer";
         if (tooltip) {
-          tooltip.textContent = MEMORIES[hovered.memIndex].title;
+          tooltip.textContent = ALL_NOTES[hovered.memIndex].title;
           const tx = clamp(pointer.x, 80, Math.max(80, w - 80));
           const ty = Math.max(34, pointer.y - 14);
           tooltip.style.left = tx.toFixed(1) + "px";

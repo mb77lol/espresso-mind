@@ -553,6 +553,7 @@ h1 .grad {
   transition: opacity .25s;
 }
 .stage.has-inspector .stage-hint { opacity: 0; }
+.stage.is-deep .stage-hint { opacity: .32; }
 
 .stage-tooltip {
   position: absolute;

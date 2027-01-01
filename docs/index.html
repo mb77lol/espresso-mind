@@ -110,7 +110,7 @@
         </div>
       </div>
 
-      <div class="stage reveal" id="stage" aria-label="Interactive 3D memory constellation. Drag to orbit, scroll to zoom, click a glowing orb to inspect a sample memory.">
+      <div class="stage reveal" id="stage" aria-label="Interactive 3D memory constellation. Drag to orbit, scroll or use the zoom buttons to zoom in, and click glowing orbs to inspect sample memories. Zooming in reveals nested notes orbiting each featured orb.">
         <canvas id="memory-canvas" aria-hidden="true"></canvas>
         <div class="node-labels" id="nodeLabels" aria-hidden="true">
           <span class="node-label"></span>
@@ -121,8 +121,14 @@
           <span class="node-label"></span>
         </div>
         <div class="stage-topbar">
-          <div class="stage-label"><span class="pulse-dot"></span> Memory constellation <span class="stage-count">68 orbs · live preview</span></div>
+          <div class="stage-label"><span class="pulse-dot"></span> Memory constellation <span class="stage-count">68 orbs · 24 nested notes</span></div>
           <div class="stage-controls">
+            <button class="icon-btn" id="stageZoomIn" type="button" aria-label="Zoom in" title="Zoom in">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M10.5 7.5v6M7.5 10.5h6M15.5 15.5 20 20"/></svg>
+            </button>
+            <button class="icon-btn" id="stageZoomOut" type="button" aria-label="Zoom out" title="Zoom out">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6M15.5 15.5 20 20"/></svg>
+            </button>
             <button class="icon-btn" id="stageReset" type="button" aria-label="Reset 3D view" title="Reset view">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M20 20v-6h-6"/><path d="M20 9A8 8 0 0 0 5.6 6.6L4 10M4 15a8 8 0 0 0 14.4 2.4L20 14"/></svg>
             </button>
@@ -132,7 +138,7 @@
             </button>
           </div>
         </div>
-        <div class="stage-hint" id="stageHint">Drag to orbit · scroll to zoom · click an orb</div>
+        <div class="stage-hint" id="stageHint">Drag to orbit · zoom in to reveal nested notes · click any orb</div>
         <div class="stage-tooltip" id="stageTooltip" role="status"></div>
         <div class="inspector" id="inspector" aria-live="polite">
           <button class="inspector-close" id="inspectorClose" type="button" aria-label="Close memory details">×</button>
@@ -162,7 +168,7 @@
       <div class="moments reveal">
         <div class="moment">
           <span class="num">01 — You say a rule</span>
-          <h3>“Always reply in Egyptian Arabic.”</h3>
+          <h3>“Never ship on Fridays.”</h3>
           <p>The model follows it beautifully for one session — then the window closes and the rule evaporates.</p>
         </div>
         <div class="moment">
@@ -304,16 +310,16 @@
             </div>
 <pre><code><span class="c">&lt;!-- system prompt stays byte-identical every turn --&gt;</span>
 <span class="m">&lt;memory&gt;</span>
-  <span class="k">[rule]</span>    Never force-push main             <span class="c">global · imp 4 · uses 6</span>
-  <span class="k">[pref]</span>    Reply in Egyptian Arabic          <span class="c">global · imp 3 · uses 5</span>
-  <span class="k">[fact]</span>    espresso-mind v1.0.1 on npm       <span class="c">project · imp 3 · uses 3</span>
-  <span class="k">[lesson]</span>  Mobile grid needs minmax(0,1fr)   <span class="c">project · imp 2 · uses 2</span>
-  <span class="t">[reflex]</span>  "npm publish" failed 3× — check 2FA first
+  <span class="k">[rule]</span>    Never ship on Fridays             <span class="c">global · imp 4 · uses 6</span>
+  <span class="k">[pref]</span>    Conventional commits, 72 chars    <span class="c">global · imp 3 · uses 5</span>
+  <span class="k">[fact]</span>    Aurora Notes v2.4 is live         <span class="c">project · imp 3 · uses 3</span>
+  <span class="k">[lesson]</span>  Grid tracks need minmax(0,1fr)    <span class="c">project · imp 2 · uses 2</span>
+  <span class="t">[reflex]</span>  "deploy" failed 3× — check the release workflow first
 <span class="m">&lt;/memory&gt;</span>
 
 <span class="c">// the model writes back only through tools</span>
-<span class="s">espresso_remember</span>({ <span class="w">text</span>: <span class="w">"Decision: SQLite WAL + FTS5"</span>, <span class="w">kind</span>: <span class="w">"decision"</span> })
-<span class="s">espresso_recall</span>({ <span class="w">query</span>: <span class="w">"tuple cache"</span> })   <span class="c">// typo-tolerant, all projects optional</span></code></pre>
+<span class="s">espresso_remember</span>({ <span class="w">text</span>: <span class="w">"Decision: Postgres for billing"</span>, <span class="w">kind</span>: <span class="w">"decision"</span> })
+<span class="s">espresso_recall</span>({ <span class="w">query</span>: <span class="w">"deploy freeze"</span> })   <span class="c">// typo-tolerant, all projects optional</span></code></pre>
           </div>
 
           <div class="mini-grid">
@@ -344,19 +350,19 @@
           </div>
           <div class="search-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-            <input class="search-input" id="recallInput" type="search" placeholder="Search memories… try “force push” or “قاعده”" aria-label="Search sample memories" autocomplete="off" spellcheck="false">
+            <input class="search-input" id="recallInput" type="search" placeholder="Search memories… try “release”, “postgres”, or “memry”" aria-label="Search sample memories" autocomplete="off" spellcheck="false">
           </div>
           <div class="demo-chips">
-            <button class="chip" data-query="force push" type="button">force push</button>
+            <button class="chip" data-query="release" type="button">release</button>
             <button class="chip" data-query="memry" type="button">memry (typo)</button>
-            <button class="chip" data-query="قاعده" type="button">قاعده</button>
-            <button class="chip" data-query="prompt cache" type="button">prompt cache</button>
-            <button class="chip" data-query="sqlite" type="button">sqlite</button>
-            <button class="chip" data-query="dream" type="button">dream</button>
+            <button class="chip" data-query="cache" type="button">cache</button>
+            <button class="chip" data-query="css" type="button">css</button>
+            <button class="chip" data-query="postgres" type="button">postgres</button>
+            <button class="chip" data-query="secrets" type="button">secrets</button>
           </div>
           <div class="demo-summary" id="recallSummary"></div>
           <div class="results" id="recallResults" aria-live="polite"></div>
-          <p class="demo-note">Interactive preview: runs on 14 sample notes in your browser with a compact JS port of the ranking ideas. The real plugin uses SQLite FTS5 + BM25 + fuzzy matching in-process — nothing on this page leaves your browser.</p>
+          <p class="demo-note">Interactive preview: runs on 14 fictional sample notes for a pretend app called “Aurora Notes”, with a compact JS port of the ranking ideas. The real plugin uses SQLite FTS5 + BM25 + fuzzy matching in-process — nothing on this page leaves your browser, and none of these notes are real user data.</p>
         </div>
 
         <div class="panel reveal" data-delay="1">
@@ -510,7 +516,7 @@ npm run build   # → dist/index.js (ESM, still zero runtime deps)</code></pre>
             <tr><td><code>name</code></td><td><code>"Espresso"</code></td><td>Companion name. Also renameable later via <code>espresso_companion</code>.</td></tr>
             <tr><td><code>embed</code></td><td>—</td><td>Semantic vectors <code>{ url, model }</code> — <strong>loopback-only, enforced in code</strong> (4s timeout, redirects refused).</td></tr>
             <tr><td><code>distill</code></td><td>—</td><td>Model-based fact extraction at turn end <code>{ providerID, id }</code> — a cloud model means your text goes to that provider.</td></tr>
-            <tr><td><code>autoCapture</code></td><td><code>false</code></td><td>Silently stores explicit “remember this…” / «متنساش…» directives from your own messages (questions and pasted docs excluded).</td></tr>
+            <tr><td><code>autoCapture</code></td><td><code>false</code></td><td>Silently stores explicit “remember this…” directives from your own messages (questions and pasted docs excluded).</td></tr>
             <tr><td><code>limits</code></td><td><code>900 / 1400 / 5 MB</code></td><td>Rules/recall character budgets + import size cap.</td></tr>
             <tr><td><code>importOnce</code></td><td>—</td><td>One-time import of JSON/JSONL note files — read-only, each path imported at most once.</td></tr>
           </tbody>
